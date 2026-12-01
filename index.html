@@ -16,28 +16,74 @@
       <img class="mii mii-danse" src="img/mii1.gif?v=3" alt="Mii d'Iria qui danse">
       <img class="mii mii-bras" src="img/mii3.gif?v=3" alt="">
 
-      <nav class="panel" aria-label="Mes liens">
+      <section class="panel" id="lecteur" aria-label="Lecteur audio et liens">
         <div class="barre">
-          <h1>All_my_links</h1>
-          <span class="perles" aria-hidden="true"><i></i><i></i><i></i></span>
+          <svg class="note" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 1h7v2H6v6H4zM2 8h3v3H2z" fill="currentColor"/><path d="M9 3h2v5H9zM7 7h3v3H7z" fill="currentColor"/></svg>
+          <h1>IRIA_PLAYER.exe</h1>
+          <span class="fenetre-btns">
+            <button type="button" class="wbtn" id="btn-reduire" aria-label="Réduire" title="Réduire"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M2 9h6v2H2z"/></svg></button><button type="button" class="wbtn" id="btn-agrandir" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M1 1h10v10H1zM3 4v6h6V4z" fill-rule="evenodd"/></svg></button><button type="button" class="wbtn" id="btn-fermer" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M1 1h2v2H1zM3 3h2v2H3zM5 5h2v2H5zM7 7h2v2H7zM9 9h2v2H9zM9 1h2v2H9zM7 3h2v2H7zM3 7h2v2H3zM1 9h2v2H1z"/></svg></button>
+          </span>
         </div>
-        <ul class="links">
-          <li><a href="https://m0mong4.github.io/Portfolio/" target="_blank" rel="noopener">Portfolio</a></li>
-          <li><a href="https://github.com/m0mong4" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://m0mong4.github.io/My-website-for-Fun/" target="_blank" rel="noopener">Personal website</a></li>
-          <li><a href="https://steamcommunity.com/profiles/76561199381716985/" target="_blank" rel="noopener">Steam</a></li>
-          <li><a href="https://m0mong4.github.io/mon-cha/" target="_blank" rel="noopener">Tamagotchi</a></li>
-          <li><a href="https://discord.com/users/967747668417851432" target="_blank" rel="noopener">Discord</a></li>
-          <li><a href="https://www.linkedin.com/in/iria-de-meyer-69087b409/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="CV-DeMeyerIria.pdf" target="_blank" rel="noopener">My CV</a></li>
-        </ul>
-      </nav>
+
+        <div class="corps">
+          <div class="haut">
+            <figure class="pochette">
+              <img src="img/aquarium.gif" alt="Poissons dans un aquarium (animation)" width="320" height="240">
+              <figcaption>Animation de <a href="https://commons.wikimedia.org/wiki/User:Gugalcrom123" target="_blank" rel="noopener">Gugalcrom123</a></figcaption>
+            </figure>
+
+            <div class="lecture">
+              <p class="etiquette">NOW PLAYING :</p>
+              <h2 class="titre">Last Sip</h2>
+              <p class="artiste">Malia B - Topic</p>
+
+              <div class="spectre" id="spectre" aria-hidden="true"></div>
+
+              <input class="progression" id="progression" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position dans le morceau">
+              <div class="temps"><span id="t-cur">00:00</span><span id="t-tot">02:07</span></div>
+
+              <div class="commandes">
+                <button type="button" class="cbtn" id="btn-prec" aria-label="Recommencer"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M1 2h2v8H1zM4 6l6-4v8z"/></svg></button>
+                <button type="button" class="cbtn cbtn-play" id="btn-play" aria-label="Lecture"><svg class="i-play" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M3 1l8 5-8 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
+                <button type="button" class="cbtn" id="btn-suiv" aria-label="Recommencer"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M9 2h2v8H9zM2 2l6 4-6 4z"/></svg></button>
+                <label class="volume"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M1 4h2l3-3v10L3 8H1zM8 4h1v4H8zM10 2h1v8h-1z"/></svg><input id="volume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume"></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="playlist">
+            <div class="playlist-tete"><span>PLAYLIST</span><span>08 TRACKS</span></div>
+            <ol class="links">
+              <li><a href="https://m0mong4.github.io/Portfolio/" target="_blank" rel="noopener"><b>01</b><svg class="n" viewBox="0 0 12 12"><use href="#ico-note"/></svg><span>Portfolio</span><svg class="ext" viewBox="0 0 12 12"><use href="#ico-ext"/></svg></a></li>
+              <li><a href="https://github.com/m0mong4" target="_blank" rel="noopener"><b>02</b><svg class="n" viewBox="0 0 12 12"><use href="#ico-note"/></svg><span>GitHub</span><svg class="ext" viewBox="0 0 12 12"><use href="#ico-ext"/></svg></a></li>
+              <li><a href="https://m0mong4.github.io/My-website-for-Fun/" target="_blank" rel="noopener"><b>03</b><svg class="n" viewBox="0 0 12 12"><use href="#ico-note"/></svg><span>Personal website</span><svg class="ext" viewBox="0 0 12 12"><use href="#ico-ext"/></svg></a></li>
+              <li><a href="https://steamcommunity.com/profiles/76561199381716985/" target="_blank" rel="noopener"><b>04</b><svg class="n" viewBox="0 0 12 12"><use href="#ico-note"/></svg><span>Steam</span><svg class="ext" viewBox="0 0 12 12"><use href="#ico-ext"/></svg></a></li>
+              <li><a href="https://m0mong4.github.io/mon-cha/" target="_blank" rel="noopener"><b>05</b><svg class="n" viewBox="0 0 12 12"><use href="#ico-note"/></svg><span>Tamagotchi</span><svg class="ext" viewBox="0 0 12 12"><use href="#ico-ext"/></svg></a></li>
+              <li><a href="https://discord.com/users/967747668417851432" target="_blank" rel="noopener"><b>06</b><svg class="n" viewBox="0 0 12 12"><use href="#ico-note"/></svg><span>Discord</span><svg class="ext" viewBox="0 0 12 12"><use href="#ico-ext"/></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/iria-de-meyer-69087b409/" target="_blank" rel="noopener"><b>07</b><svg class="n" viewBox="0 0 12 12"><use href="#ico-note"/></svg><span>LinkedIn</span><svg class="ext" viewBox="0 0 12 12"><use href="#ico-ext"/></svg></a></li>
+              <li><a href="CV-DeMeyerIria.pdf" target="_blank" rel="noopener"><b>08</b><svg class="n" viewBox="0 0 12 12"><use href="#ico-note"/></svg><span>My CV</span><svg class="ext" viewBox="0 0 12 12"><use href="#ico-ext"/></svg></a></li>
+            </ol>
+          </div>
+
+          <div class="statut">
+            <span>IRIA AUDIO SYSTEM</span>
+            <span class="credits">Musique : Last Sip – Malia B - Topic · GIF : <a href="https://commons.wikimedia.org/wiki/User:Gugalcrom123" target="_blank" rel="noopener">Gugalcrom123</a> (Wikimedia Commons), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, redimensionné et recoloré</span>
+          </div>
+        </div>
+        <audio id="audio" src="musik/last_sip.mp3" preload="metadata" loop></audio>
+      </section>
+
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" shape-rendering="crispEdges">
+        <symbol id="ico-note" viewBox="0 0 12 12"><path d="M4 1h7v2H6v6H4zM2 8h3v3H2z" fill="currentColor"/><path d="M9 3h2v5H9zM7 7h3v3H7z" fill="currentColor"/></symbol>
+        <symbol id="ico-ext" viewBox="0 0 12 12"><path d="M1 3h5v1.5H2.5v5h5V7H9v4H1zM6 1h5v5H9.5V3.6L5.8 7.3 4.7 6.2 8.4 2.5H6z" fill="currentColor"/></symbol>
+      </svg>
     </div>
   </main>
 
   <footer class="taskbar">
     <img class="mii mii-assise" src="img/mii2.gif?v=3" alt="">
     <span class="nom">iria.exe</span>
+    <button type="button" class="reouvrir" id="reouvrir" hidden>▶ IRIA_PLAYER.exe</button>
     <time id="heure"></time>
   </footer>
 
