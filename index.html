@@ -34,9 +34,9 @@
             </figure>
 
             <div class="lecture">
-              <p class="etiquette">NOW PLAYING :</p>
-              <h2 class="titre">Last Sip</h2>
-              <p class="artiste">Malia B - Topic</p>
+              <p class="etiquette">NOW PLAYING : <span id="num-piste">01/02</span></p>
+              <h2 class="titre" id="titre">Last Sip</h2>
+              <p class="artiste" id="artiste">Malia B - Topic</p>
 
               <div class="spectre" id="spectre" aria-hidden="true"></div>
 
@@ -44,9 +44,9 @@
               <div class="temps"><span id="t-cur">00:00</span><span id="t-tot">02:07</span></div>
 
               <div class="commandes">
-                <button type="button" class="cbtn" id="btn-prec" aria-label="Recommencer"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M1 2h2v8H1zM4 6l6-4v8z"/></svg></button>
+                <button type="button" class="cbtn" id="btn-prec" aria-label="Morceau précédent"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M1 2h2v8H1zM4 6l6-4v8z"/></svg></button>
                 <button type="button" class="cbtn cbtn-play" id="btn-play" aria-label="Lecture"><svg class="i-play" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M3 1l8 5-8 5z"/></svg><svg class="i-pause" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
-                <button type="button" class="cbtn" id="btn-suiv" aria-label="Recommencer"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M9 2h2v8H9zM2 2l6 4-6 4z"/></svg></button>
+                <button type="button" class="cbtn" id="btn-suiv" aria-label="Morceau suivant"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M9 2h2v8H9zM2 2l6 4-6 4z"/></svg></button>
                 <label class="volume"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M1 4h2l3-3v10L3 8H1zM8 4h1v4H8zM10 2h1v8h-1z"/></svg><input id="volume" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="Volume"></label>
               </div>
             </div>
@@ -68,10 +68,10 @@
 
           <div class="statut">
             <span>IRIA AUDIO SYSTEM</span>
-            <span class="credits">Musique : Last Sip – Malia B - Topic · GIF : <a href="https://commons.wikimedia.org/wiki/User:Gugalcrom123" target="_blank" rel="noopener">Gugalcrom123</a> (Wikimedia Commons), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, redimensionné et recoloré</span>
+            <span class="credits">Musique : <span id="credit-musique">Last Sip – Malia B - Topic</span> · GIF : <a href="https://commons.wikimedia.org/wiki/User:Gugalcrom123" target="_blank" rel="noopener">Gugalcrom123</a> (Wikimedia Commons), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, redimensionné et recoloré</span>
           </div>
         </div>
-        <audio id="audio" src="musik/last_sip.mp3" preload="metadata" loop></audio>
+        <audio id="audio" src="musik/last_sip.mp3" preload="metadata"></audio>
       </section>
 
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" shape-rendering="crispEdges">

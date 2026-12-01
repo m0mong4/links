@@ -3,9 +3,14 @@ const tic = () => heure.textContent = new Date().toLocaleTimeString('fr-FR', { h
 tic();
 setInterval(tic, 10000);
 
-/* ---------- lecteur audio ---------- */
+//lecteur audioooo
 const $ = id => document.getElementById(id);
 const audio = $('audio'), panel = $('lecteur'), wrap = panel.parentElement;
+const PISTES = [
+  { titre: 'Last Sip',        artiste: 'Malia B - Topic', fichier: 'musik/last_sip.mp3' },
+  { titre: 'Lovely Elevator', artiste: 'Sakuracloud',     fichier: 'musik/lovely_elevator.mp3' },
+];
+let piste = 0;
 const prog = $('progression'), vol = $('volume'), spectre = $('spectre');
 const fmt = s => isFinite(s) ? String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '00:00';
 const fill = el => el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%');
@@ -39,13 +44,25 @@ audio.addEventListener('timeupdate', () => {
 });
 
 $('btn-play').onclick = () => audio.paused ? audio.play().catch(() => {}) : audio.pause();
-const restart = () => { audio.currentTime = 0; };
-$('btn-prec').onclick = restart;
-$('btn-suiv').onclick = restart;   // un seul morceau : on relance
+const charger = (i, lire) => {
+  piste = (i + PISTES.length) % PISTES.length;
+  const p = PISTES[piste];
+  audio.src = p.fichier;
+  $('titre').textContent = p.titre;
+  $('artiste').textContent = p.artiste;
+  $('credit-musique').textContent = p.titre + ' – ' + p.artiste;
+  $('num-piste').textContent = String(piste + 1).padStart(2, '0') + '/' + String(PISTES.length).padStart(2, '0');
+  prog.value = 0; fill(prog); $('t-cur').textContent = '00:00'; $('t-tot').textContent = '00:00';
+  if (lire) audio.play().catch(() => {});
+};
+$('num-piste').textContent = '01/' + String(PISTES.length).padStart(2, '0');
+$('btn-prec').onclick = () => audio.currentTime > 3 ? (audio.currentTime = 0) : charger(piste - 1, !audio.paused);
+$('btn-suiv').onclick = () => charger(piste + 1, !audio.paused);
+audio.addEventListener('ended', () => charger(piste + 1, true));
 prog.oninput = () => { if (audio.duration) audio.currentTime = prog.value / 100 * audio.duration; fill(prog); };
 vol.oninput = () => { audio.volume = vol.value; fill(vol); };
 
-/* ---------- boutons de fenêtre ---------- */
+//bouton fenetreee
 const reouvrir = $('reouvrir');
 $('btn-reduire').onclick = e => {
   const r = panel.classList.toggle('reduit');

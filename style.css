@@ -53,7 +53,6 @@ body::after {
   box-shadow: 9px 9px 0 var(--rouge);
 }
 
-/* ---------- barre de titre ---------- */
 .barre {
   display: flex;
   align-items: center;
@@ -95,7 +94,6 @@ body::after {
 }
 .wbtn:focus-visible, .cbtn:focus-visible, .links a:focus-visible { outline: 2px dashed var(--creme); outline-offset: 2px; }
 
-/* ---------- corps ---------- */
 .corps { padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .corps, .haut, .lecture { min-width: 0; }
 .haut { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px; }
@@ -114,7 +112,6 @@ body::after {
   display: block;
   object-fit: cover;
   image-rendering: pixelated;
-  /* filtre pour fondre le GIF dans l'univers cyan / rouge */
   filter: saturate(.9) contrast(1.15) brightness(1.05) sepia(.2) hue-rotate(110deg);
 }
 .pochette::before, .pochette::after {
@@ -162,6 +159,7 @@ body::after {
 
 .lecture { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .etiquette { color: var(--rouge); font-size: 1.25rem; letter-spacing: .05em; }
+.etiquette span { float: right; color: var(--cyan); }
 .etiquette::before { content: "▶ "; font-size: .8em; }
 .titre { font: 700 24px var(--font-title); text-transform: uppercase; color: var(--givre); line-height: 1.1; }
 .artiste { font-size: 1.5rem; color: var(--givre); line-height: 1; }
