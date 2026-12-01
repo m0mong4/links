@@ -53,7 +53,6 @@ body::after {
   box-shadow: 9px 9px 0 var(--rouge);
 }
 
-/* ---------- barre de titre ---------- */
 .barre {
   display: flex;
   align-items: center;
@@ -95,7 +94,6 @@ body::after {
 }
 .wbtn:focus-visible, .cbtn:focus-visible, .links a:focus-visible { outline: 2px dashed var(--creme); outline-offset: 2px; }
 
-/* ---------- corps ---------- */
 .corps { padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .corps, .haut, .lecture { min-width: 0; }
 .haut { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px; }
@@ -114,7 +112,6 @@ body::after {
   display: block;
   object-fit: cover;
   image-rendering: pixelated;
-  /* filtre pour fondre le GIF dans l'univers cyan / rouge */
   filter: saturate(.9) contrast(1.15) brightness(1.05) sepia(.2) hue-rotate(110deg);
 }
 .pochette::before, .pochette::after {
@@ -177,7 +174,7 @@ body::after {
   background: repeating-linear-gradient(0deg, var(--rouge) 0 4px, transparent 4px 6px);
 }
 
-/* curseurs (progression + volume) */
+/*progressionvolume*/
 input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; width: 100%; }
 input[type="range"]::-webkit-slider-runnable-track { height: 14px; border: 2px solid var(--cyan); background: linear-gradient(var(--rouge), var(--rouge)) 0 / var(--p, 0%) 100% no-repeat, #07100f; }
 input[type="range"]::-moz-range-track { height: 10px; border: 2px solid var(--cyan); background: #07100f; }
@@ -212,7 +209,7 @@ input[type="range"]:focus-visible { outline: 2px dashed var(--creme); outline-of
 .volume { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; margin-left: 6px; }
 .volume svg { width: 20px; height: 20px; flex: none; fill: var(--cyan); }
 
-/* ---------- playlist (= tes liens) ---------- */
+/*playlist*/
 .playlist { border: 2px solid var(--cyan); background: #050c0b; }
 .playlist-tete {
   display: flex;
@@ -264,7 +261,6 @@ input[type="range"]:focus-visible { outline: 2px dashed var(--creme); outline-of
 .statut > span:first-child { white-space: nowrap; }
 .statut .credits { text-align: right; color: var(--givre); opacity: .85; }
 
-/* ---------- états de la fenêtre ---------- */
 .panel.reduit .corps { display: none; }
 .panel.reduit .barre { border-bottom: 0; }
 .panel.agrandi {

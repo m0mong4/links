@@ -3,7 +3,7 @@ const tic = () => heure.textContent = new Date().toLocaleTimeString('fr-FR', { h
 tic();
 setInterval(tic, 10000);
 
-/* ---------- lecteur audio ---------- */
+//lecteur audiooo
 const $ = id => document.getElementById(id);
 const audio = $('audio'), panel = $('lecteur'), wrap = panel.parentElement;
 const PISTES = [
@@ -62,7 +62,7 @@ audio.addEventListener('ended', () => charger(piste + 1, true));
 prog.oninput = () => { if (audio.duration) audio.currentTime = prog.value / 100 * audio.duration; fill(prog); };
 vol.oninput = () => { audio.volume = vol.value; fill(vol); };
 
-/* ---------- boutons de fenêtre ---------- */
+//bouton fenetreee
 const reouvrir = $('reouvrir');
 $('btn-reduire').onclick = e => {
   const r = panel.classList.toggle('reduit');
