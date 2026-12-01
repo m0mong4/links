@@ -163,7 +163,7 @@ body::after {
   background: repeating-linear-gradient(0deg, var(--rouge) 0 4px, transparent 4px 6px);
 }
 
-/* curseurs (progression + volume) */
+
 input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; width: 100%; }
 input[type="range"]::-webkit-slider-runnable-track { height: 14px; border: 2px solid var(--cyan); background: linear-gradient(var(--rouge), var(--rouge)) 0 / var(--p, 0%) 100% no-repeat, #07100f; }
 input[type="range"]::-moz-range-track { height: 10px; border: 2px solid var(--cyan); background: #07100f; }
@@ -249,7 +249,6 @@ input[type="range"]:focus-visible { outline: 2px dashed var(--creme); outline-of
 .statut > span:first-child { white-space: nowrap; }
 .statut .credits { text-align: right; color: var(--givre); opacity: .85; }
 
-/* ---------- états de la fenêtre ---------- */
 .panel.reduit .corps { display: none; }
 .panel.reduit .barre { border-bottom: 0; }
 .panel.agrandi {
