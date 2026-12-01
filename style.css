@@ -1,0 +1,176 @@
+:root {
+  --noir: #07100f;
+  --sang: #7a0508;
+  --rouge: #e3150f;
+  --cyan: #35e0e6;
+  --givre: #c9fbf6;
+  --creme: #f1ddb0;
+
+  --font-title: "Silkscreen", monospace;
+  --font-links: "VT323", "Courier New", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; color-scheme: dark; }
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: var(--noir) url("img/fond.png") center / cover no-repeat fixed;
+  color: var(--givre);
+  font-family: var(--font-links);
+}
+body::after { 
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 1px, transparent 1px 4px);
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 180px 16px 80px;
+  overflow: hidden;
+  overflow: clip;
+}
+.panel-wrap { position: relative; width: min(700px, 100%); }
+
+.panel {
+  position: relative;
+  z-index: 2;
+  background: #07100f;
+  border: 3px solid var(--cyan);
+  box-shadow: 9px 9px 0 var(--rouge);
+}
+.barre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--sang);
+  border-bottom: 3px solid var(--cyan);
+}
+.barre h1 {
+  font: 700 17px var(--font-title);
+  text-transform: uppercase;
+  text-shadow: 2px 0 var(--rouge), -2px 0 var(--cyan);
+  overflow-wrap: anywhere;
+}
+.perles { display: flex; gap: 6px; }
+.perles i {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 8%, #ff4a36 22%, var(--rouge) 50%, #5c0204);
+}
+.links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 22px;
+}
+.links li { display: grid; min-width: 0; }
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 8px 14px;
+  background: #0b2224;
+  border: 2px solid var(--cyan);
+  color: var(--givre);
+  font-size: 1.7rem;
+  line-height: 1;
+  text-decoration: none;
+}
+.links a::before {
+  content: "";
+  flex: none;
+  border-block: 8px solid transparent;
+  border-left: 13px solid var(--rouge);
+}
+.links a::after { content: ".lnk"; margin-left: auto; font-size: 1.2rem; color: var(--cyan); }
+.links a:hover, .links a:focus-visible {
+  background: var(--cyan);
+  color: var(--noir);
+  box-shadow: 5px 5px 0 var(--rouge);
+  transform: translate(-2px, -2px);
+  outline: 0;
+}
+.links a:hover::after, .links a:focus-visible::after { color: var(--noir); }
+
+.mii {
+  position: absolute;
+  width: calc(512px * var(--k));
+  height: calc(512px * var(--k));
+  max-width: none;
+  pointer-events: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 9px rgba(53,224,230,.7));
+}
+.mii-danse {
+  --k: .5;
+  z-index: 3;
+  bottom: calc(100% - 81px * var(--k) - 4px);
+  left: calc(50% - 255px * var(--k));
+}
+.mii-bras {
+  --k: .6;
+  z-index: 1;
+  top: calc(90px - 112px * var(--k));
+  right: calc(-104px - 154px * var(--k));
+  transform-origin: 51% 60%;
+  transform: rotate(18deg);
+}
+
+.taskbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  min-height: 66px;
+  padding: 8px 16px;
+  background: var(--cyan);
+  border-top: 3px solid var(--rouge);
+  color: var(--noir);
+}
+.mii-assise {
+  --k: .4;
+  height: calc(465px * var(--k)); 
+  object-fit: cover;
+  object-position: top;
+  bottom: 4px;
+  left: calc(14px - 172px * var(--k));
+  filter: drop-shadow(0 0 5px rgba(7,16,15,.6));
+}
+.nom { margin-left: 82px; font-size: 1.9rem; }
+#heure { margin-left: auto; padding: 2px 10px; background: var(--noir); color: var(--cyan); font-size: 1.6rem; }
+
+@media (max-width: 960px) {
+  .mii-danse { left: auto; right: calc(18px - 162px * var(--k)); }
+  .mii-bras {
+    --k: .5;
+    right: auto;
+    left: calc(14px - 166px * var(--k));
+    top: calc(-104px - 112px * var(--k));
+    transform: rotate(-12deg);
+  }
+}
+@media (max-width: 560px) {
+  .stage { padding: 165px 16px 70px; }
+  .links { grid-template-columns: 1fr; padding: 14px; }
+  .barre h1 { font-size: 14px; }
+  .mii-danse { --k: .42; }
+  .mii-bras { --k: .45; }
+}
