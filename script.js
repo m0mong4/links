@@ -9,6 +9,7 @@ const audio = $('audio'), panel = $('lecteur'), wrap = panel.parentElement;
 const PISTES = [
   { titre: 'Last Sip',        artiste: 'Malia B - Topic', fichier: 'musik/last_sip.mp3' },
   { titre: 'Lovely Elevator', artiste: 'Sakuracloud',     fichier: 'musik/lovely_elevator.mp3' },
+  { titre: 'Coffee Time',     artiste: 'shushubobo',      fichier: 'musik/coffee_time.mp3', lien: 'https://www.youtube.com/channel/UC7u-C1jUU9oaFjEQmWD0nSQ' },
 ];
 let piste = 0;
 const prog = $('progression'), vol = $('volume'), spectre = $('spectre');
@@ -50,7 +51,13 @@ const charger = (i, lire) => {
   audio.src = p.fichier;
   $('titre').textContent = p.titre;
   $('artiste').textContent = p.artiste;
-  $('credit-musique').textContent = p.titre + ' – ' + p.artiste;
+  const credit = $('credit-musique');
+  credit.textContent = p.titre + ' – ';
+  if (p.lien) {
+    const a = document.createElement('a');
+    a.href = p.lien; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p.artiste;
+    credit.appendChild(a);
+  } else credit.append(p.artiste);
   $('num-piste').textContent = String(piste + 1).padStart(2, '0') + '/' + String(PISTES.length).padStart(2, '0');
   prog.value = 0; fill(prog); $('t-cur').textContent = '00:00'; $('t-tot').textContent = '00:00';
   if (lire) audio.play().catch(() => {});
