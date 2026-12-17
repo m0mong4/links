@@ -1,0 +1,54 @@
+.stage {
+  padding: 110px 16px 50px;
+}
+.texte {
+  padding: 18px;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.texte h2 {
+  font: 700 17px var(--font-title);
+  text-transform: uppercase;
+  color: var(--cyan);
+  text-shadow: 2px 0 var(--sang);
+  border-bottom: 2px solid #12403f;
+  padding-bottom: 6px;
+  margin: 26px 0 10px;
+}
+.texte p + p {
+  margin-top: 8px;
+}
+.texte ul {
+  padding-left: 22px;
+}
+.texte li {
+  margin-bottom: 6px;
+}
+.texte a {
+  color: var(--cyan);
+}
+.texte .modele {
+  border: 2px solid var(--rouge);
+  background: #2a0305;
+  padding: 12px 14px;
+  box-shadow: 5px 5px 0 #000;
+}
+.modele h2 {
+  margin-top: 0;
+  border: 0;
+  color: var(--creme);
+}
+.retour {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 6px 14px;
+  border: 2px solid var(--cyan);
+  box-shadow: 3px 3px 0 var(--rouge);
+  text-decoration: none;
+}
+.retour:hover,
+.retour:focus-visible {
+  background: var(--cyan);
+  color: var(--noir) !important;
+}
